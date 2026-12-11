@@ -1,0 +1,247 @@
+
+:root {
+    --background: #181310;
+    --surface: #251e19;
+    --gold: #d9b78e;
+    --cream: #f1e2d0;
+    --muted: #a9917d;
+    --border: rgba(217, 183, 142, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 20px;
+
+    background: radial-gradient(
+        ellipse at top,
+        #38291f 0%,
+        var(--background) 70%
+    );
+
+    color: var(--cream);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.cafe {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* Header */
+
+.cafe-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.cafe-header h1 {
+    font-size: clamp(36px, 8vw, 56px);
+    font-weight: normal;
+    letter-spacing: -1.5px;
+    margin: 12px 0;
+    color: var(--cream);
+}
+
+.cafe-header p {
+    color: var(--muted);
+    font-size: 15px;
+    font-style: italic;
+    margin: 0;
+}
+
+/* Cafe picture */
+
+.cafe-scene {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(217, 183, 142, 0.05);
+}
+
+.cafe-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Music player */
+
+.music-player {
+    margin-top: 24px;
+    padding: 24px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+#track-title {
+    font-size: 23px;
+    font-weight: normal;
+    margin: 12px 0 22px;
+}
+
+/* Progress bar */
+
+.progress-container {
+    margin-bottom: 20px;
+}
+
+#progress {
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    margin: 8px 0;
+
+    background: #4a3b30;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#progress::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+#progress::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+.time-display {
+    display: flex;
+    justify-content: space-between;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* Playback controls */
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.player-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    color: var(--cream);
+
+    width: 40px;
+    height: 40px;
+    font-size: 21px;
+    cursor: pointer;
+
+    transition: transform 0.2s, color 0.2s;
+}
+
+.player-controls button:hover {
+    color: var(--gold);
+    transform: scale(1.08);
+}
+
+#play-btn {
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--background);
+
+    font-size: 24px;
+
+    box-shadow: 0 4px 20px rgba(217, 183, 142, 0.2);
+}
+
+#shuffle-btn,
+#repeat-btn {
+    font-size: 17px;
+    opacity: 0.45;
+}
+
+#shuffle-btn.active,
+#repeat-btn.active {
+    opacity: 1;
+    color: var(--gold);
+}
+
+/* Footer */
+
+.cafe-footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-bottom: 20px;
+}
+
+.cafe-footer p {
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.cafe-footer span {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    .cafe-header {
+        margin-bottom: 22px;
+    }
+
+    .music-player {
+        padding: 20px 16px;
+        margin-top: 18px;
+    }
+
+    .player-controls {
+        gap: 8px;
+    }
+
+    .cafe-scene {
+        border-radius: 14px;
+    }
+}
