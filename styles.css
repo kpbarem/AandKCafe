@@ -245,3 +245,57 @@ body {
         border-radius: 14px;
     }
 }
+
+/* Collapsible song menu */
+
+.song-menu {
+    margin-top: 24px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    text-align: left;
+}
+
+.song-menu summary {
+    padding: 8px 0;
+    color: var(--gold);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#song-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.song-button {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--cream);
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.song-button:hover {
+    background: rgba(217, 183, 142, 0.08);
+}
+
+.song-button[aria-current="true"] {
+    background: rgba(217, 183, 142, 0.12);
+    color: var(--gold);
+}
+
+.song-menu summary:focus-visible,
+.song-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}

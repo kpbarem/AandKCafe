@@ -10,11 +10,47 @@ const prevBtn = document.getElementById("prev-btn");
 const nextBtn = document.getElementById("next-btn");
 const shuffleBtn = document.getElementById("shuffle-btn");
 const repeatBtn = document.getElementById("repeat-btn");
+const songList = document.getElementById("song-list");
 
 let tracks = [];
 let currentTrack = 0;
 let shuffle = false;
 let repeat = false;
+
+
+
+function renderSongMenu() {
+    songList.replaceChildren();
+
+    tracks.forEach((track, index) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "song-button";
+        button.textContent = track.title;
+
+        button.addEventListener("click", () => {
+            loadTrack(index);
+            playTrack();
+        });
+
+        item.appendChild(button);
+        songList.appendChild(item);
+    });
+}
+
+function updateSongMenu() {
+    const buttons = songList.querySelectorAll(".song-button");
+
+    buttons.forEach((button, index) => {
+        if (index === currentTrack) {
+            button.setAttribute("aria-current", "true");
+        } else {
+            button.removeAttribute("aria-current");
+        }
+    });
+}
 
 async function initialize() {
     try {
@@ -31,6 +67,7 @@ async function initialize() {
             return;
         }
 
+        renderSongMenu();
         loadTrack(currentTrack);
     } catch (error) {
         console.error(error);
@@ -47,6 +84,7 @@ function loadTrack(index) {
     audio.src = track.src;
     audio.preload = "metadata";
     trackTitle.textContent = track.title;
+    updateSongMenu();
 
     progress.value = 0;
     currentTime.textContent = "0:00";

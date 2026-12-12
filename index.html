@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,7 @@
 
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
     <main class="cafe">
@@ -21,11 +22,7 @@
         </header>
 
         <div class="cafe-scene">
-            <img
-                src="assets/images/cafe.jpg"
-                alt="Kevin and Alexandra together in a cozy cafe"
-                class="cafe-image"
-            >
+            <img src="assets/images/cafe.jpg" alt="Kevin and Alexandra together in a cozy cafe" class="cafe-image">
         </div>
 
         <section class="music-player">
@@ -35,14 +32,7 @@
             <h2 id="track-title">Music for a tea break</h2>
 
             <div class="progress-container">
-                <input
-                    type="range"
-                    id="progress"
-                    min="0"
-                    max="100"
-                    value="0"
-                    aria-label="Song progress"
-                >
+                <input type="range" id="progress" min="0" max="100" value="0" aria-label="Song progress">
 
                 <div class="time-display">
                     <span id="current-time">0:00</span>
@@ -58,6 +48,11 @@
                 <button id="repeat-btn" aria-label="Repeat">🔁</button>
             </div>
 
+            <details class="song-menu">
+                <summary>Choose a song</summary>
+                <ul id="song-list" aria-label="Songs"></ul>
+            </details>
+
             <audio id="audio" preload="none"></audio>
 
         </section>
@@ -71,4 +66,5 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>
