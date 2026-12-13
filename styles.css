@@ -16,21 +16,55 @@ body {
     margin: 0;
     min-height: 100vh;
     padding: 32px 20px;
+    position: relative;
+    overflow-x: hidden;
 
-    background: radial-gradient(
-        ellipse at top,
-        #38291f 0%,
-        var(--background) 70%
+    background: linear-gradient(
+        160deg,
+        #293f52 0%,
+        #162635 50%,
+        #0b1119 100%
     );
 
+    background-attachment: fixed;
     color: var(--cream);
     font-family: Georgia, "Times New Roman", serif;
 }
 
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='300'%3E%3Cg stroke='%23c4d9ee' stroke-linecap='round'%3E%3Cpath d='M18 12l-4 24 M96 48l-6 36 M180 95l-4 25 M52 168l-5 30 M145 224l-7 42' opacity='.55'/%3E%3Cpath d='M42 60l-3 18 M125 12l-4 24 M205 170l-5 30 M82 250l-4 24 M170 275l-3 18' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-size: 220px 300px;
+    animation: backgroundRain 2s linear infinite;
+}
+
+@keyframes backgroundRain {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 0 300px;
+    }
+}
+
 .cafe {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 640px;
     margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+    }
 }
 
 /* Header */
@@ -70,10 +104,25 @@ body {
     overflow: hidden;
     border-radius: 18px;
     border: 1px solid var(--border);
+    isolation: isolate;
+    background: #1d1713;
 
     box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.4),
-        0 0 40px rgba(217, 183, 142, 0.05);
+        0 20px 60px rgba(0, 0, 0, 0.45),
+        0 0 40px rgba(217, 183, 142, 0.06);
+}
+
+.cafe-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 5;
+
+    box-shadow:
+        inset 0 0 80px rgba(0, 0, 0, 0.28),
+        inset 0 -30px 70px rgba(0, 0, 0, 0.38);
 }
 
 .cafe-image {
@@ -299,3 +348,116 @@ body {
     outline: 2px solid var(--gold);
     outline-offset: 2px;
 }
+
+
+.warm-glow {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    width: 55%;
+    height: 26%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 184, 107, 0.28) 0%,
+        rgba(255, 184, 107, 0.12) 35%,
+        rgba(255, 184, 107, 0.00) 70%
+    );
+
+    filter: blur(18px);
+    animation: candleFlicker 4s ease-in-out infinite;
+}
+
+@keyframes candleFlicker {
+    0%, 100% {
+        opacity: 0.75;
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        opacity: 0.95;
+        transform: translateX(-50%) scale(1.03);
+    }
+}
+
+.window-rain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0.18;
+    mix-blend-mode: screen;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.05),
+            rgba(255,255,255,0.02)
+        ),
+        repeating-linear-gradient(
+            100deg,
+            transparent 0 20px,
+            rgba(255,255,255,0.10) 20px 22px,
+            transparent 22px 42px
+        );
+
+    background-size: 100% 100%, 180px 180px;
+    animation: rainSlide 9s linear infinite;
+}
+
+@keyframes rainSlide {
+    from {
+        background-position: 0 0, 0 0;
+    }
+    to {
+        background-position: 0 0, -30px 180px;
+    }
+}
+
+.steam {
+    position: absolute;
+    bottom: 10%;
+    width: 90px;
+    height: 140px;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+
+    background:
+        radial-gradient(circle at 50% 80%, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%),
+        radial-gradient(circle at 40% 55%, rgba(255,255,255,0.18), rgba(255,255,255,0) 55%),
+        radial-gradient(circle at 60% 30%, rgba(255,255,255,0.14), rgba(255,255,255,0) 50%);
+
+    filter: blur(12px);
+    animation: steamFloat 7s ease-in-out infinite;
+}
+
+.steam-left {
+    left: 20%;
+}
+
+.steam-right {
+    right: 16%;
+    animation-delay: 2.7s;
+}
+
+@keyframes steamFloat {
+    0% {
+        transform: translateY(20px) scale(0.9);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.16;
+    }
+    60% {
+        opacity: 0.12;
+    }
+    100% {
+        transform: translateY(-55px) scale(1.2);
+        opacity: 0;
+    }
+}
+
